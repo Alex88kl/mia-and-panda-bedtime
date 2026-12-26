@@ -37,53 +37,42 @@
   </article>
   <script>
     const pages = [
-      {chapter:'A gentle adventure',title:'The Moon Lantern',image:'mia-panda.png',alt:'Mia and Panda share a glowing lantern by a lotus pond.',text:[
+      {chapter:'A gentle adventure',title:'The Moon Lantern',image:'mia-panda.png',audio:'narration-01.wav',alt:'Mia and Panda share a glowing lantern by a lotus pond.',text:[
         'Mia wore her teal áo dài for the little moon festival.',
         'Her friend Panda waddled beside her, carrying a lantern.',
         'It was round, bright, and almost as big as Panda’s tummy.'
       ]},
-      {chapter:'A tiny problem',title:'A Very Round Helper',image:'page-02.png',alt:'Panda has gently rolled onto the grass beside a paper boat while Mia helps.',text:[
+      {chapter:'A tiny problem',title:'A Very Round Helper',image:'page-02.png',audio:'narration-02.wav',alt:'Panda has gently rolled onto the grass beside a paper boat while Mia helps.',text:[
         'At the lotus pond, a small paper boat was stuck in the reeds.',
         '“I can reach it!” said Panda.',
         'He leaned forward, but his round belly gently rolled him backward.',
         'Plop! Panda landed on a soft patch of grass.'
       ]},
-      {chapter:'Mia has an idea',title:'Teamwork by the Pond',image:'page-03.png',alt:'Mia and Panda use a bamboo stick together to free the little boat.',text:[
+      {chapter:'Mia has an idea',title:'Teamwork by the Pond',image:'page-03.png',audio:'narration-03.wav',alt:'Mia and Panda use a bamboo stick together to free the little boat.',text:[
         'Mia found a long bamboo stick near the path.',
         'She held one end while Panda carefully nudged the boat with the other.',
         'The little boat floated free, with a firefly glowing inside.',
         '“We make a very good team,” Mia smiled.'
       ]},
-      {chapter:'A little surprise',title:'The Firefly Parade',image:'page-04.png',alt:'Mia and Panda walk and laugh as fireflies follow them like stars.',text:[
+      {chapter:'A little surprise',title:'The Firefly Parade',image:'page-04.png',audio:'narration-04.wav',alt:'Mia and Panda walk and laugh as fireflies follow them like stars.',text:[
         'More fireflies blinked on above the quiet pond.',
         'They followed Mia and Panda like a tiny parade of stars.',
         'Panda tried to march, but his paws made soft, silly squeaks.',
         'Mia giggled so gently that even the moon seemed to smile.'
       ]},
-      {chapter:'Good night, friends',title:'Home Under the Moon',image:'page-05.png',alt:'Mia sets her lantern by the window as Panda curls up for sleep.',text:[
+      {chapter:'Good night, friends',title:'Home Under the Moon',image:'page-05.png',audio:'narration-05.wav',alt:'Mia sets her lantern by the window as Panda curls up for sleep.',text:[
         'At home, Mia set the lantern beside her window.',
         'Panda curled up on a cushion, round as a warm little bun.',
         '“Good night, Mia,” he yawned.',
         'Outside, the fireflies twinkled, and the moon watched over them both.'
       ]}
     ];
-    let page=0; const title=document.getElementById('title'), story=document.getElementById('story'), chapter=document.getElementById('chapter'), progress=document.getElementById('progress'), dots=document.getElementById('dots'), art=document.getElementById('art'), prev=document.getElementById('prev'), next=document.getElementById('next');
+    let page=0; const title=document.getElementById('title'), story=document.getElementById('story'), chapter=document.getElementById('chapter'), progress=document.getElementById('progress'), dots=document.getElementById('dots'), art=document.getElementById('art'), prev=document.getElementById('prev'), next=document.getElementById('next'), listen=document.getElementById('listen'), narration=new Audio(); narration.preload='none';
     pages.forEach((_,i)=>{const d=document.createElement('i');d.className='dot';d.id='dot'+i;dots.append(d)});
-    function render(){const p=pages[page];chapter.textContent=p.chapter;title.textContent=p.title;story.innerHTML=p.text.map(s=>`<p>${s}</p>`).join('');art.src=p.image;art.alt=p.alt;progress.textContent=`${page+1} / ${pages.length}`;prev.disabled=page===0;next.textContent=page===pages.length-1?'Read again ↻':'Next →';pages.forEach((_,i)=>document.getElementById('dot'+i).classList.toggle('active',i===page));if('speechSynthesis'in window)speechSynthesis.cancel();listen.textContent='🔊';listen.setAttribute('aria-label','Read this page aloud')}
-    const listen=document.getElementById('listen');
-    function chooseStoryVoice(){
-      const voices=speechSynthesis.getVoices();
-      const english=voices.filter(v=>/^en(-|$)/i.test(v.lang));
-      const preferredNames=/samantha|ava|zoe|allison|susan|karen|serena|jenny|aria|emma|libby|female/i;
-      return english.find(v=>preferredNames.test(v.name))||english.find(v=>/enhanced|premium|natural/i.test(v.name))||english[0]||null;
-    }
-    function readPage(){
-      if(!('speechSynthesis'in window))return;
-      if(speechSynthesis.speaking){speechSynthesis.cancel();listen.textContent='🔊';listen.setAttribute('aria-label','Read this page aloud');return}
-      speechSynthesis.cancel(); const voice=chooseStoryVoice();
-      const lines=pages[page].text; let i=0; listen.textContent='■';listen.setAttribute('aria-label','Stop reading');
-      const speakNext=()=>{if(i>=lines.length){listen.textContent='🔊';listen.setAttribute('aria-label','Read this page aloud');return}const u=new SpeechSynthesisUtterance(lines[i++]);u.lang=voice?.lang||'en-US';if(voice)u.voice=voice;u.rate=.88;u.pitch=1.08;u.volume=1;u.onend=()=>setTimeout(speakNext,240);u.onerror=()=>{listen.textContent='🔊';listen.setAttribute('aria-label','Read this page aloud')};speechSynthesis.speak(u)};speakNext();
-    }
+    function resetNarration(){narration.pause();narration.currentTime=0;listen.textContent='🔊';listen.setAttribute('aria-label','Play the story narration')}
+    function render(){const p=pages[page];resetNarration();chapter.textContent=p.chapter;title.textContent=p.title;story.innerHTML=p.text.map(s=>`<p>${s}</p>`).join('');art.src=p.image;art.alt=p.alt;progress.textContent=`${page+1} / ${pages.length}`;prev.disabled=page===0;next.textContent=page===pages.length-1?'Read again ↻':'Next →';pages.forEach((_,i)=>document.getElementById('dot'+i).classList.toggle('active',i===page))}
+    function readPage(){if(!narration.paused){resetNarration();return}narration.src=pages[page].audio;narration.currentTime=0;listen.textContent='■';listen.setAttribute('aria-label','Stop the story narration');narration.play().catch(()=>{listen.textContent='🔊';listen.setAttribute('aria-label','Play the story narration')})}
+    narration.addEventListener('ended',resetNarration);narration.addEventListener('error',()=>{listen.textContent='🔊';listen.setAttribute('aria-label','Play the story narration')});
     function movePage(delta){page=(page+delta+pages.length)%pages.length;render()}
     prev.onclick=e=>{e.preventDefault();if(page>0)movePage(-1)};next.onclick=e=>{e.preventDefault();movePage(1)};
     listen.onclick=readPage;document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')movePage(1);if(e.key==='ArrowLeft'&&page>0)movePage(-1)});render();
