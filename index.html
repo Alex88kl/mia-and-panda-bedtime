@@ -82,7 +82,7 @@
       if(!speech){listen.setAttribute('aria-label','Speech is not available in this browser');return}
       if(speech.speaking){resetNarration();return}
       const utterance=new SpeechSynthesisUtterance(pages[page].text.join(' '));
-      utterance.lang='en-US';utterance.rate=0.88;utterance.pitch=1.04;
+      utterance.lang='en-US';utterance.rate=0.80;utterance.pitch=1.08;
       const voice=chooseVoice();if(voice)utterance.voice=voice;
       utterance.onend=resetNarration;utterance.onerror=resetNarration;
       listen.textContent='■';listen.setAttribute('aria-label','Stop the story narration');speech.speak(utterance);
