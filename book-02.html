@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f0df">
+  <meta name="description" content="A ten-page illustrated bedtime story about Mia, Panda, and a tiny moonflower.">
+  <title>Mia &amp; Panda — The Little Moonflower</title>
+  <style>
+    :root{--ink:#263a35;--muted:#718078;--paper:#fffdf7;--leaf:#587a62;--coral:#d98266;--line:#e9e3d5}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% 5%,#eee8d7 0,transparent 30rem),#f7f0df;color:var(--ink);font-family:ui-rounded,"Avenir Next",Avenir,"Segoe UI",sans-serif;display:grid;place-items:center;padding:22px}button{font:inherit}.book{width:min(100%,1030px);min-height:min(780px,calc(100dvh - 44px));background:var(--paper);border:1px solid #eee8dc;border-radius:28px;box-shadow:0 25px 70px #604c2820,0 4px 12px #604c2810;overflow:hidden;display:flex;flex-direction:column}header{display:flex;align-items:center;justify-content:space-between;padding:20px clamp(20px,4vw,48px);gap:12px;border-bottom:1px solid var(--line)}.brand{font:700 20px Georgia,serif;letter-spacing:-.4px}.brand span{color:var(--coral)}.tag{font-size:11px;text-transform:uppercase;letter-spacing:1.8px;color:var(--muted);font-weight:700}main{flex:1;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:clamp(22px,5vw,64px);padding:clamp(24px,5vw,58px)}.art{width:100%;aspect-ratio:1.16/1;object-fit:cover;border-radius:20px;display:block;box-shadow:0 12px 28px #36413322}.copy{display:flex;flex-direction:column;align-items:flex-start}.eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--coral);margin-bottom:13px}.title{font:clamp(32px,5vw,52px)/1.04 Georgia,"Times New Roman",serif;letter-spacing:-1.8px;margin:0 0 24px}.story{font:clamp(17px,2vw,21px)/1.72 Georgia,"Times New Roman",serif;max-width:38ch;min-height:190px}.story p{margin:0 0 13px}.story p:last-child{margin-bottom:0}.controls{display:flex;align-items:center;gap:12px;margin-top:24px;width:100%}.nav{height:48px;border:1px solid #dcd8cb;background:#fff;border-radius:999px;padding:0 19px;color:var(--ink);font-weight:700;cursor:pointer}.nav:hover{background:#f5f4ec}.nav:disabled{opacity:.38;cursor:default}.next{background:var(--leaf);color:#fff;border-color:var(--leaf)}.read{width:48px;padding:0;font-size:18px}.progress{font-size:12px;color:var(--muted);font-weight:700;margin-left:auto;white-space:nowrap}.dots{display:flex;gap:7px;margin-top:20px}.dot{width:7px;height:7px;background:#dfdbcf;border-radius:99px}.dot.active{width:23px;background:var(--coral)}footer{border-top:1px solid var(--line);padding:14px clamp(20px,4vw,48px);display:flex;justify-content:space-between;color:#8a9188;font-size:11px;letter-spacing:.4px}footer a{color:var(--leaf);font-weight:700;text-decoration:none}@media(max-width:700px){body{padding:0;background:#fffdf7}.book{min-height:100dvh;border:0;border-radius:0;box-shadow:none}header{padding:16px 20px}main{grid-template-columns:1fr;gap:22px;padding:22px 22px 28px;align-content:start}.art{aspect-ratio:1.45/1;border-radius:16px}.copy{padding:0 2px}.title{font-size:38px;margin-bottom:15px}.story{font-size:18px;line-height:1.6;min-height:0}.controls{margin-top:20px;gap:8px}.nav{height:48px;padding:0 14px}.read{padding:0;width:48px}.dots{margin-top:15px}footer{padding:13px 20px}}
+  </style>
+</head>
+<body>
+  <article class="book" aria-label="Mia and Panda bedtime story, The Little Moonflower">
+    <header><div class="brand">Mia <span>&amp;</span> Panda</div><div class="tag">A little bedtime book</div></header>
+    <main>
+      <img class="art" id="art" src="moonflower-01.png" alt="Mia and Panda find a tiny glowing star-shaped seed by the garden gate.">
+      <section class="copy" aria-live="polite">
+        <div class="eyebrow" id="chapter">A tiny discovery · Page 1</div>
+        <h1 class="title" id="title">The Little Moonflower</h1>
+        <div class="story" id="story"></div>
+        <div class="controls"><button class="nav" type="button" id="prev" aria-label="Previous page">← Back</button><button class="nav read" type="button" id="listen" aria-label="Read this page aloud">🔊</button><button class="nav next" type="button" id="next">Next →</button><div class="progress" id="progress">1 / 10</div></div>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+      </section>
+    </main>
+    <footer><a href="./">← Story 1</a><span>Read slowly. Dream softly. Story 02</span></footer>
+  </article>
+  <script>
+    const pages=[
+      {chapter:'A tiny discovery',title:'The Little Moonflower',image:'moonflower-01.jpg',alt:'Mia and Panda find a tiny glowing star-shaped seed by the garden gate.',text:['At dusk, Mia found a tiny silver seed shaped like a star.','It was hiding beside the garden gate.','Panda leaned close. “A moon crumb!” he whispered.']},
+      {chapter:'A cozy place',title:'A Home in the Soil',image:'moonflower-02.jpg',alt:'Mia plants the seed while Panda makes a comically wide hole.',text:['Mia made a little bed in the soft garden soil.','Panda tried to help with one paw.','His hole was so wide that it looked like a round swimming pool.','Mia planted the seed in a small corner.']},
+      {chapter:'A patient morning',title:'Waiting Is Hard',image:'moonflower-03.jpg',alt:'Mia waters the seed gently as Panda waits beside it.',text:['The next morning, no flower had grown.','Mia gave the seed three little drops of water.','Panda sat beside it and watched.','He blinked once, then twice, then took a tiny nap.']},
+      {chapter:'A splashy idea',title:'The Big Watering Can',image:'moonflower-04.jpg',alt:'Panda splashes his own belly with a giant watering can as Mia smiles.',text:['Panda woke with a helpful idea.','He found the biggest watering can in the yard.','The can tipped with a splash, and Panda’s belly got a bath.','Mia showed him how to pour gently.']},
+      {chapter:'A silver surprise',title:'A Little Sprout',image:'moonflower-05.jpg',alt:'A silver star-shaped sprout appears beside Mia and Panda at twilight.',text:['That evening, a small silver sprout peeked out of the soil.','It looked like a closed star.','Mia set their paper lantern on a stool nearby.','Panda whispered, “Good evening, little flower.”']},
+      {chapter:'A breezy evening',title:'Away It Goes!',image:'moonflower-06.jpg',alt:'The breeze lifts their paper lantern and carries it along the garden path.',text:['The breeze began to play with the bamboo leaves.','It lifted the round lantern and carried it down the path.','Mia ran after the light.','Panda hurried too, his scarf fluttering behind him.']},
+      {chapter:'A funny stop',title:'Panda’s Leaf Hat',image:'moonflower-07.jpg',alt:'A broad leaf covers Panda’s nose as the lantern waits on a bamboo branch.',text:['A broad leaf landed on Panda’s nose.','He stopped, cross-eyed, trying to see it.','Mia laughed and pointed to the lantern, caught on a low bamboo branch.','Panda stood very still so the branch would not shake.']},
+      {chapter:'Teamwork',title:'The Lantern Comes Home',image:'moonflower-08.jpg',alt:'Mia lifts the lantern down while Panda steadies the bamboo branch.',text:['Mia reached up and brought the lantern down.','Panda held the bamboo branch with both paws.','Together they carried the lantern back to the garden.','The silver sprout was waiting under the moon.']},
+      {chapter:'A moonlit wonder',title:'The Moonflower Opens',image:'moonflower-09.jpg',alt:'A silver star-shaped flower opens as fireflies gather around Mia and Panda.',text:['The moon came out from behind a cloud.','The silver sprout opened into a bright, star-shaped flower.','Fireflies drifted around it like tiny golden guests.','Panda’s nose twitched, but he held his sneeze.']},
+      {chapter:'Good night, friends',title:'Goodnight, Little Star',image:'moonflower-10.jpg',alt:'Mia and Panda share a blanket by the glowing moonflower and lantern.',text:['Mia and Panda sat together under a soft blanket.','The moonflower shone beside the path.','“Good night, little star,” Mia said.','Panda yawned, and the fireflies blinked them home.']}
+    ];
+    let page=0;const title=document.getElementById('title'),story=document.getElementById('story'),chapter=document.getElementById('chapter'),progress=document.getElementById('progress'),dots=document.getElementById('dots'),art=document.getElementById('art'),prev=document.getElementById('prev'),next=document.getElementById('next'),listen=document.getElementById('listen'),speech=window.speechSynthesis;
+    pages.forEach((_,i)=>{const d=document.createElement('i');d.className='dot';d.id='dot'+i;dots.append(d)});
+    function stopReading(){if(speech)speech.cancel();listen.textContent='🔊';listen.setAttribute('aria-label','Read this page aloud')}
+    function render(){const p=pages[page];stopReading();chapter.textContent=`${p.chapter} · Page ${page+1}`;title.textContent=p.title;story.innerHTML=p.text.map(s=>`<p>${s}</p>`).join('');art.src=p.image;art.alt=p.alt;progress.textContent=`${page+1} / ${pages.length}`;prev.disabled=page===0;next.textContent=page===pages.length-1?'Read again ↻':'Next →';pages.forEach((_,i)=>document.getElementById('dot'+i).classList.toggle('active',i===page))}
+    function chooseVoice(){if(!speech)return null;const voices=speech.getVoices().filter(v=>/^en(-|_|$)/i.test(v.lang));const female=/samantha|ava|zoe|jenny|aria|emma|serena|karen|moira|natasha|female/i;return voices.find(v=>female.test(v.name)&&!/compact|novelty/i.test(v.name))||voices.find(v=>!/compact|novelty/i.test(v.name))||voices[0]||null}
+    function readPage(){if(!speech)return;if(speech.speaking){stopReading();return}const u=new SpeechSynthesisUtterance(pages[page].text.join(' '));u.lang='en-US';u.rate=.88;u.pitch=1.04;const v=chooseVoice();if(v)u.voice=v;u.onend=stopReading;u.onerror=stopReading;listen.textContent='■';listen.setAttribute('aria-label','Stop reading');speech.speak(u)}
+    function movePage(delta){page=(page+delta+pages.length)%pages.length;render()}
+    prev.addEventListener('click',()=>{if(page>0)movePage(-1)});next.addEventListener('click',()=>movePage(page===pages.length-1?-page:1));listen.addEventListener('click',readPage);document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')movePage(1);if(e.key==='ArrowLeft'&&page>0)movePage(-1)});render();
+  </script>
+</body>
+</html>
